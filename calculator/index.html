@@ -1,6 +1,9 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
   <link rel="canonical" href="https://rob-row.github.io/steal-an-egg/calculator/">
-  <meta property="og:url" content="https://rob-row.github.io/steal-an-egg/calculator/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tundra交換計算機｜卵を盗む攻略・速報｜Steal an Egg</title>
+  <meta property="og:url" content="https://rob-row.github.io/steal-an-egg/calculator/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tundra交換計算機 - AI×卵を盗む｜自動卵通知・攻略速報</title>
+  <meta property="og:title" content="Tundra交換計算機 - AI×卵を盗む｜自動卵通知・攻略速報">
+  <meta property="og:site_name" content="AI×卵を盗む｜自動卵通知・攻略速報">
+<meta property="og:image" content="https://rob-row.github.io/steal-an-egg/media/tundra-guide.webp">
 <meta name="description" content="Steal an EggのTundra交換計算機。雪の結晶・欠片・変異の所持数から、交換できる変異の数と必要な雪の結晶を計算します。">
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#182339;--line:#374862;--txt:#f3f6ff;--sub:#b7c7d9;--blue:#6bd3fc}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#10253b,#0b1020 45%,#13122b);color:var(--txt);font:16px/1.5 system-ui,'Noto Sans JP',sans-serif}main{max-width:800px;padding:20px 15px 70px;margin:0 auto}h1{font-size:clamp(24px,5vw,34px);line-height:1.25;margin:6px 0}p{color:var(--sub);margin:6px 0 16px}.eyebrow{font-size:12px;letter-spacing:.08em;color:#8fbbd6;text-transform:uppercase}.panel{background:#172238ee;border:1px solid var(--line);border-radius:17px;padding:17px;margin:17px 0}.control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.control label{font-weight:750}.control input{width:190px;max-width:100%;font:700 23px system-ui;padding:10px;border:1px solid #56667c;border-radius:10px;color:white;background:#0d182c;text-align:right}input:focus{outline:2px solid #84bbff}input[type=number]{-moz-appearance:textfield}button{background:#e0efff;color:#122035;border:0;border-radius:10px;padding:10px 16px;font-weight:750;cursor:pointer}button.secondary{background:#2c3c58;color:#ebf4ff;border:1px solid #56667c}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{border:1px solid var(--line);background:#101b30;border-radius:12px;padding:12px}.stat .lab{font-size:12px;color:var(--sub)}.stat .val{font-weight:800;font-size:clamp(17px,3vw,27px);font-variant-numeric:tabular-nums;white-space:nowrap}.mut{display:grid;grid-template-columns:1.2fr .75fr .85fr .85fr;align-items:center;gap:8px;padding:12px 2px;border-bottom:1px solid #334157}.mut:last-child{border-bottom:0}.mut .name{font-weight:800}.mut .sub{font-size:12px;color:var(--sub)}.mut .num{font-variant-numeric:tabular-nums;font-size:17px;text-align:right;font-weight:750}.mut input{width:92px;max-width:100%;font:750 18px system-ui;border:1px solid #54657a;background:#0d182c;color:white;border-radius:8px;padding:9px 4px;text-align:center}.mut .adjust{display:flex;justify-content:flex-end;align-items:center;gap:3px}.mut .adjust button{padding:6px 9px;background:#304059;color:white}.head{font-size:12px;color:var(--sub);font-weight:600}.muthead{display:grid;grid-template-columns:1.2fr .75fr .85fr .85fr;gap:8px;padding:5px 2px}.warn{color:#ffc588}.ok{color:#92efc1}.track{height:12px;background:#0a1426;border-radius:9px;overflow:hidden;margin:13px 0}.track>div{height:100%;width:0;background:#66c4e4;transition:width .15s}.small{font-size:12px;color:var(--sub)}.note{border-left:3px solid #83a8cf;padding:8px 12px;background:#1c2a41;border-radius:0 10px 10px 0}.foot{margin-top:28px;font-size:12px;color:#93a6ba}#status{font-weight:750}#plan{white-space:pre-wrap;line-height:1.6} @media(max-width:580px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mut{grid-template-columns:1fr 1fr 1fr}.mut .name{grid-column:1/-1}.muthead{grid-template-columns:repeat(3,1fr)}.muthead div:first-child{display:none}.control input{width:100%}.control label{width:100%}.mut .adjust{justify-content:flex-start}}
@@ -26,11 +29,6 @@
 @media(max-width:350px){.fragment-icon{width:23px;height:26px}.fragment-field,.fragment-total{gap:4px}}
 
 /* v4: generated headings, compact inventory and prominent read-only results */
-.hero{margin:0 0 12px;text-align:center}
-.hero-banner { position: relative; max-width: 680px; margin: 0 auto 8px; }
-.hero-frame { display: block; width: 100%; height: auto; }
-.hero h1 { margin: 0 0 .35em; font-size: clamp(1.35rem, 4.8vw, 1.85rem); }
-.hero p{font-size:13px;margin:4px auto 10px;color:var(--sub);max-width:550px}
 .heading-art{display:block;height:auto;object-fit:contain;margin:0 auto;max-width:100%;width:clamp(180px,62%,270px)}.inventory-head{margin:0 0 2px;line-height:0}.gain-heading{margin:0 0 5px;line-height:0}.gain-heading .heading-art{width:clamp(190px,70%,310px)}
 .inventory{margin-top:15px;padding-top:10px;border-top:1px solid var(--line)}.inventory-note{font-size:12px;color:var(--sub);text-align:center;margin:1px 0 9px}
 .owned-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.owned-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;background:#101b30;border:1px solid #263950;border-radius:8px;min-width:0}.owned-row label{font-size:12px;min-width:0;font-weight:700;color:var(--mutation-color)}.owned-row input{font:700 17px system-ui;width:7.6ch;max-width:100%;min-width:0;border:1px solid #4a627d;border-radius:6px;background:#0b1528;color:var(--txt);padding:6px;text-align:right;flex:0 0 auto;font-variant-numeric:tabular-nums}
@@ -118,49 +116,109 @@
 @media(max-width:680px){.owned-mini-icon{width:16px;height:18px}.owned-row .owned-label{gap:7px}.equal-mini{padding:4px 9px}.equal-mini output{font-size:13px}}
 
 
-.calculator-nav {
+.tundra-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid #446b91;
+  padding: clamp(18px,3.4vw,28px) clamp(15px,4vw,32px);
+  background: #071c34;
+  box-shadow: 0 6px 28px #01081929;
+}
+.tundra-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8% 0 35%;
+  background:
+    linear-gradient(90deg,#071c34 0%,#071c34cb 17%,#0a1b361c 44%,transparent 65%),
+    linear-gradient(0deg,#07132885,transparent 32%),
+    url("../media/tundra-guide.webp") center 14% / cover no-repeat;
+}
+.tundra-kicker {
   display: flex;
-  justify-content: flex-start;
-  margin-bottom: 4px;
-}
-.calculator-back {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 10px 0 4px;
-  border-radius: 7px;
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: none;
+  gap: 9px;
+  margin: 0;
+  color: #8eeafa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .19em;
 }
-.calculator-back:hover { color: #b7f1ff; text-decoration: underline; }
-.calculator-back:focus-visible,
-.openchat-credit-link:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
+.tundra-kicker::after {
+  content: "";
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg,#8eeafa99,transparent);
 }
-.hero .developer-credit {
-  margin: 8px auto 2px;
-  color: var(--txt);
-  font-size: clamp(14px, 3vw, 16px);
+.tundra-art h1 {
+  font-weight: 850;
+  line-height: 1.2;
+  font-size: clamp(27px,6.5vw,48px);
+  letter-spacing: -.05em;
+  color: white;
+  margin: 6px 0 10px;
+  text-shadow: 0 2px 12px #02112799;
+}
+.tundra-art h1 span { margin-right: .16em; color: #99ebff; letter-spacing: -.045em; }
+.tundra-intro {
+  margin: 0 0 clamp(13px,2vw,18px);
+  color: #e4f2ff;
+  font-size: clamp(12px,3.2vw,15px);
   line-height: 1.65;
+  text-shadow: 0 1px 5px #041422;
 }
-.developer-credit strong { font-weight: 800; }
-.hero .developer-community { margin: 0 auto 12px; }
-.openchat-credit-link {
-  display: inline-flex;
-  flex-direction: column;
+.tundra-art .equal-mini {
+  background: #0a1b31e8;
+  padding: 6px 15px 6px 10px;
+  border-color: #77cce892;
+  color: #daefff;
+  font-size: 13px;
+  gap: 10px;
+  letter-spacing: 0;
+}
+.tundra-art .equal-mini::before { content: none; }
+.tundra-art output { font-size: 18px; color: #93f7eb; }
+.tundra-icons { display: inline-flex; }
+.tundra-icons img { object-fit: contain; filter: drop-shadow(1px 1px 1px #05131f); }
+.tundra-icons img+img { margin-left: -4px; }
+.tundra-credit, .tundra-credit span {
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 1px;
-  color: var(--blue);
-  text-decoration: none;
+  gap: .5em;
 }
-.openchat-credit-link:hover { color: #b7f1ff; }
-.openchat-credit-label { font-size: 12px; color: var(--sub); }
-.openchat-room-name { white-space: nowrap; font-size: clamp(13px, 3.2vw, 15px); }
-.openchat-credit-link .openchat-room-name { text-decoration: underline; text-underline-offset: 0.18em; }
+.tundra-credit {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 11px auto 0;
+  color: #bfd1e6;
+  font-size: 13px;
+}
+.tundra-credit img { border-radius: 50%; }
+.openchat-credit-link { color: #9de6ff; text-underline-offset: .22em; }
+.openchat-credit-link:hover { color: #bcfff5; }
+.openchat-credit-link:focus-visible { outline: 2px solid #8af7e3; outline-offset: 3px; }
+@media(max-width:720px) {
+  .tundra-art::before {
+    inset: 0 -12% 0 40%;
+    background:
+      linear-gradient(90deg,#071c34 0%,#071c34cd 18%,#071c3460 34%,transparent 56%),
+      linear-gradient(0deg,#07132899,transparent 44%),
+      url("../media/tundra-guide.webp") center 18% / cover no-repeat;
+  }
+}
+@media(max-width:540px) {
+  .tundra-art::before { inset: 0 -15% 0 43%; }
+  .tundra-art .equal-mini { font-size: 11.5px; gap: 7px; padding: 5px 10px 5px 8px; }
+  .tundra-icons img { width: 22px; height: 22px; }
+  .tundra-art output { font-size: 15px; }
+  .tundra-credit { font-size: clamp(11px,3.05vw,13px); gap: 3px 11px; }
+  .tundra-kicker { font-size: 10px; gap: 7px; }
+  .tundra-kicker svg { width: 16px; height: 16px; }
+}
+
 .openchat-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
@@ -180,7 +238,7 @@
 }
 .openchat-panel .openchat-kicker {
   margin-bottom: 6px;
-  color: #9debb1;
+  color: #8af7e3;
   font-size: 13px;
   font-weight: 750;
 }
@@ -193,12 +251,12 @@
   min-height: 44px;
   padding: 7px 14px;
   border-radius: 10px;
-  background: #97ebad;
-  color: #163423;
+  background: #8af7e3;
+  color: #082125;
   font-weight: 750;
   text-decoration: none;
 }
-.openchat-link:hover { background: #bcf6c9; }
+.openchat-link:hover { background: #c0ffff; }
 .openchat-link:focus-visible {
   outline: 2px solid #e2ffe8;
   outline-offset: 4px;
@@ -215,14 +273,14 @@
   .openchat-panel { grid-template-columns: minmax(0, 1fr); text-align: center; }
 }
 </style><link rel="icon" type="image/svg+xml" href="../media/openchat-ai.svg">
-  <link rel="stylesheet" href="../egg-header.css?v=notify-1">
+  <link rel="stylesheet" href="../egg-header.css?v=egg-name-1">
   <script src="../egg-header.js" defer></script>
 </head><body>
   <header class="egg-header">
     <div class="egg-bar">
-      <a class="egg-brand" href="../" aria-label="AI×卵を盗む トップ">
+      <a class="egg-brand" href="../" aria-label="AI×卵を盗む｜自動卵通知・攻略速報 トップ">
         <img src="../media/openchat-ai.svg" width="36" height="36" alt="">
-        <span>AI×卵を盗む<small>LINEオープンチャット</small></span>
+        <span class="egg-name"><span class="egg-primary">AI×卵を盗む</span><span class="egg-divider">｜</span><span class="egg-detail">自動卵通知・攻略速報</span></span>
       </a>
       <a class="egg-home" href="../">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -246,9 +304,30 @@
       </nav>
     </div>
   </header>
-  <main><header class="hero"><div class="hero-banner"><img class="hero-frame" src="../title-banner.webp" width="1360" height="454" alt="卵を盗む攻略・速報｜Steal an Egg"></div>
-<h1>Tundra交換計算機</h1>
-<p>雪の結晶・欠片・変異の所持数から、<wbr>新しく手に入る変異の数を計算します。</p><p class="developer-credit">この計算機は、<strong>ロブ老</strong>が開発しました。</p><p class="developer-community"><a class="openchat-credit-link" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer"><span class="openchat-credit-label">LINEオープンチャット</span><span class="openchat-room-name">卵を盗む攻略・速報｜Steal an Egg</span></a></p><div class="equal-mini" aria-label="交換後にそろう数の目安"><span>交換後にそろう数</span><output id="autoCount" aria-live="polite">3個ずつ</output></div></header>
+  <main><header class="tundra-hero" aria-labelledby="tundra-heading">
+  <div class="tundra-art">
+    <p class="tundra-kicker" lang="en">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path id="ice-branch" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#ice-branch" transform="rotate(60 12 12)"/><use href="#ice-branch" transform="rotate(120 12 12)"/>
+      </svg>STEAL AN EGG
+    </p>
+    <h1 id="tundra-heading"><span lang="en">Tundra</span>交換計算機</h1>
+    <p class="tundra-intro">雪の結晶・欠片・変異の所持数から、<br>新しく手に入る変異の数を計算します。</p>
+    <div class="equal-mini" aria-label="交換後にそろう数の目安">
+      <span class="tundra-icons" aria-hidden="true">
+        <img data-ice-icon="arctic.webp" alt="" width="28" height="28">
+        <img data-ice-icon="frostbite.webp" alt="" width="28" height="28">
+        <img data-ice-icon="aurora.webp" alt="" width="28" height="28">
+      </span>
+      <span>交換後にそろう数</span><output id="autoCount" aria-live="polite">3個ずつ</output>
+    </div>
+  </div>
+  <p class="tundra-credit">
+    <span><img src="../fusion/assets/roburo-icon.webp" width="21" height="21" alt="">開発 <strong>ロブ老</strong></span>
+    <a class="openchat-credit-link" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">AI×卵を盗む｜自動卵通知・攻略速報</a>
+  </p>
+</header>
+
 <section class="panel inventory-panel" aria-labelledby="inventory-heading"><h2 id="inventory-heading" class="section-heading "><span class="section-kicker">01 / INVENTORY</span><span class="section-title">現在の所持数</span></h2><div class="control"><label for="snow">❄️ 所持している雪の結晶</label><input id="snow" type="number" min="0" step="1" inputmode="numeric" value="10000" aria-label="雪の結晶の個数"></div><div class="inventory-groups">
   <section class="inventory-group" aria-labelledby="owned-fragments-heading">
     <h3 id="owned-fragments-heading" class="inventory-subheading">所持している欠片</h3>
@@ -266,10 +345,9 @@
 <section id="community" class="panel openchat-panel" aria-labelledby="openchat-title">
   <div>
     <p class="openchat-kicker">LINEオープンチャット</p>
-    <h2 id="openchat-title">AI×卵を盗む</h2>
+    <h2 id="openchat-title" class="egg-title" aria-label="AI×卵を盗む｜自動卵通知・攻略速報"><span class="egg-primary">AI×卵を盗む</span><span class="egg-divider">｜</span><span class="egg-detail">自動卵通知・攻略速報</span></h2>
     <p class="openchat-tagline"><span>最新攻略も、</span><wbr><span>DIVINEの出現速報も。</span><wbr><span>LINEでいち早く受け取ろう。</span></p>
     <p>DIVINEが出たら、モンスター名・出現場所・画像を自動通知。海外の攻略情報やアップデート速報も届きます。</p>
-    <div class="egg-destination"><span>参加するオープンチャット</span><p><span class="openchat-room-name">卵を盗む攻略・速報｜Steal an Egg</span></p></div>
     <p class="egg-steps"><strong>卵の通知を受け取るには</strong><span>トーク画面右上の「≡」から</span><wbr><span>「トーク一覧」を開こう。</span><br><span>「通知サーバー」に参加して、</span><wbr><span>通知をオンにしてね。</span></p>
     <a class="openchat-link" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">LINEでDIVINE速報を受け取る</a>
   </div>
@@ -2025,6 +2103,7 @@ AAA=
 </script>
 <script>
 const assetUrls=Object.fromEntries(['arctic.webp', 'frostbite.webp', 'aurora.webp', 'mutation-guide.webp', 'fragment-arctic.webp', 'fragment-frostbite.webp', 'fragment-aurora.webp'].map(name=>[name,"data:image/webp;base64,"+document.getElementById("asset-"+name).textContent.replace(/\s/g,"")]));
+document.querySelectorAll("[data-ice-icon]").forEach(el=>{el.src=assetUrls[el.dataset.iceIcon]});
 document.getElementById("mutation-guide-image").src=assetUrls["mutation-guide.webp"];
 const items=[{id:'arctic',name:'アークティック (Arctic)',jp:'アークティック',en:'Arctic',image:'arctic.webp',fragment:'fragment-arctic.webp',mult:2.8,rate:1,cost:650,color:'#a8ddff'},{id:'frost',name:'フロストバイト (Frostbite)',jp:'フロストバイト',en:'Frostbite',image:'frostbite.webp',fragment:'fragment-frostbite.webp',mult:3.0,rate:2,cost:400,color:'#80d5ed'},{id:'aurora',name:'オーロラ (Aurora)',jp:'オーロラ',en:'Aurora',image:'aurora.webp',fragment:'fragment-aurora.webp',mult:3.2,rate:4,cost:300,color:'#cbb0ff'}];
 const $=id=>document.getElementById(id),fmt=n=>Math.trunc(n).toLocaleString('ja-JP');let stock=10000,ownedFragments=[0,0,0],ownedMutations=[0,0,0],counts=[3,3,3],planCaps=[3,3,3],followEqual=true,notice="",planCopyText="";

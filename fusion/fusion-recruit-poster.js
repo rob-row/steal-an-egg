@@ -270,7 +270,7 @@
     footerIcon(ctx, communityLogo, 84, 1240, 54);
     const baseline = "alphabetic";
     const nameY = 1287;
-    write(ctx, "卵を盗む攻略・速報｜Steal an Egg", communityX, nameY,
+    write(ctx, "AI×卵を盗む｜自動卵通知・攻略速報", communityX, nameY,
       { maxWidth: 589, size: 31, baseline, weight: 750 });
     footerIcon(ctx, creatorIcon, 775, 1260, 38);
     write(ctx, "Powered by ロブ老", 996, nameY,

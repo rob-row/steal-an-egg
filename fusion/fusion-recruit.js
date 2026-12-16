@@ -128,7 +128,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
       + "。相手にお願いする素材 " + partner.join(" と ") + "。希望日時 " + when
       + "。Robloxユーザー名 " + (playerId || "入力待ち") + "。"
       + (comment.length ? "コメント " + comment.join("") + "。" : "")
-      + "卵を盗む攻略・速報｜Steal an Egg。制作 ロブ老。");
+      + "AI×卵を盗む｜自動卵通知・攻略速報。制作 ロブ老。");
   }
 
   function showImageError() {

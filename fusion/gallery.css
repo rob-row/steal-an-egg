@@ -20,75 +20,6 @@ a { color: var(--ice); text-underline-offset: .22em; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
 .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
-.top {
-  --masthead-art-height: clamp(10rem, 16vw, 15.5rem);
-  --masthead-fade-start: max(42%, calc(100% - 3 * var(--masthead-art-height)));
-  border-bottom: 1px solid #325673;
-  background:
-    linear-gradient(90deg, #050d22 0% var(--masthead-fade-start), #050d22bd calc(var(--masthead-fade-start) + 5%), transparent calc(var(--masthead-fade-start) + 27%)),
-    url("./assets/site-masthead.webp") right 53% / auto var(--masthead-art-height) no-repeat,
-    #050d22;
-}
-.brand {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 2.25vw, 2rem);
-  width: min(1500px, 100% - 2.5rem);
-  min-height: clamp(9rem, 13vw, 12.25rem);
-  margin-inline: auto;
-  padding-block: 1rem;
-  padding-inline-end: clamp(6rem, 19vw, 18rem);
-}
-.brand-home { border-radius: 50%; }
-.brand-logo {
-  display: block;
-  width: clamp(4.75rem, 7.5vw, 7rem);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 50% 51%;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #94d8ff33, 0 0 2rem #378ce849;
-}
-.brand-name {
-  display: grid;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  gap: .62rem;
-  text-shadow: 0 2px 10px #030a1d;
-}
-.brand-name p { margin: 0; }
-.brand-community, .brand-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .12em .44em;
-  line-height: 1.23;
-}
-.brand-community { font-size: clamp(.875rem, 2vw, 1.65rem); font-weight: 750; }
-.brand-community span:first-child { color: #68f3e3; }
-.brand-community span { white-space: nowrap; }
-.brand-title { font-size: clamp(1.45rem, 3.65vw, 3.45rem); font-weight: 800; }
-.brand-title strong { font-weight: 850; letter-spacing: -.035em; white-space: nowrap; }
-.brand-title [lang="en"] {
-  padding-inline-start: .55em;
-  border-inline-start: 1px solid #ddebffaa;
-  font-size: .71em;
-  font-style: italic;
-  white-space: nowrap;
-}
-.brand-credit {
-  display: flex;
-  justify-self: end;
-  align-items: center;
-  gap: .35rem;
-  font-size: clamp(.7rem, 1.1vw, .92rem);
-  font-weight: 650;
-  white-space: nowrap;
-}
-.brand-credit img { width: clamp(1.2rem, 2.15vw, 1.85rem); height: auto; border-radius: 50%; }
 main { min-height: 60vh; }
 .intro {
   padding: clamp(1.65rem, 5vw, 4.25rem) 0 1.25rem;
@@ -102,6 +33,7 @@ h1 { margin-bottom: .65rem; font-size: clamp(2rem, 6.5vw, 4.05rem); line-height:
 .status:empty { display: none; }
 .status { color: var(--muted); }
 .recipes { display: grid; gap: 1.4rem; }
+.asset-credit img { vertical-align: middle; border-radius: 50%; margin-right: .32rem; }
 .footer { margin-top: clamp(2rem, 5vw, 4rem); padding-bottom: 2rem; }
 .asset-credit { margin: .7rem 0 0; color: var(--muted); font-size: .875rem; }
 .community-panel {
@@ -147,21 +79,6 @@ h1 { margin-bottom: .65rem; font-size: clamp(2rem, 6.5vw, 4.05rem); line-height:
 .control:disabled { opacity: .42; cursor: default; }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 1.25rem); }
-  .top {
-    background-image: linear-gradient(90deg, #050d22 0%, #050d22e6 60%, #050d2259 100%), url("./assets/site-masthead.webp");
-    background-size: auto, auto 9.25rem;
-  }
-  .brand {
-    width: calc(100% - 1.25rem);
-    min-height: 7.25rem;
-    gap: clamp(.55rem, 2.6vw, .95rem);
-    padding: .6rem 0;
-  }
-  .brand-logo { width: clamp(3.6rem, 18vw, 6rem); }
-  .brand-name { gap: .34rem; }
-  .brand-community { font-size: clamp(.75rem, 3.05vw, .91rem); }
-  .brand-title { display: grid; gap: .16rem; font-size: clamp(1.125rem, 5.9vw, 1.9rem); }
-  .brand-title [lang="en"] { padding: 0; border: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
