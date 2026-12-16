@@ -48,7 +48,7 @@ body > :is(.skip-link,.skip):focus { z-index: 21; }
 .egg-header a[aria-current] { text-decoration: underline; text-underline-offset: .47em; text-decoration-thickness: 2px; }
 .night-shortcuts { display: flex; gap: .8rem 1.25rem; align-items: baseline; flex-wrap: wrap; }
 .night-shortcuts a[href="#now"] { color: #a6eadf; font-size: .9rem; }
-@media (max-width: 66rem) {
+@media (max-width: 68rem) {
   html { scroll-padding-top: 4.25rem; }
   .egg-bar { min-height: 3.75rem; width: calc(100% - 1.5rem); gap: .85rem; flex-wrap: wrap; }
   .egg-header .egg-line { order: 0; }
