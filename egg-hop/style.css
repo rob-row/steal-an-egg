@@ -13,6 +13,13 @@ button:disabled{cursor:default}
 a{text-decoration:none;color:var(--lav)}
 a:hover{text-decoration:underline}
 button:not(:disabled):active,.join:active{transform:scale(.96)}
+#androidHelp{margin:0 0 16px;max-width:42rem;color:#d4deef;font-size:13px}
+#androidHelp[open]{background:#10172bee;border:1px solid #364260;border-radius:14px;padding:0 14px 12px}
+#androidHelp summary{cursor:pointer;color:#a6e8ff;font-weight:650;line-height:1.6;padding:11px 0}
+#androidHelp select,#retryLast{width:100%;min-height:44px;padding:9px 10px;background:#19233b;border:1px solid #515677;border-radius:10px;color:#fff;font:inherit}
+#androidHelp select{display:block;margin:5px 0 9px}
+#androidHelp p{line-height:1.7;margin:0 0 10px}
+#retryLast{display:block;text-align:center;color:#8af7e3}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 main svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex-shrink:0}
 .symbols{position:absolute;width:0;height:0}

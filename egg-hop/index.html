@@ -83,6 +83,18 @@
 <p id="quickHint" role="status">押すたびに違う部屋へ。参加履歴にある部屋は除きます。</p>
 </div>
 </section>
+<details id="androidHelp" hidden>
+<summary>2回目から画面が黒くなるとき</summary>
+<p>Robloxのメニューで「退出」してホームに戻り、アプリは閉じずにもう一度お試しください。改善しない場合は、下から開き方を切り替えられます。</p>
+<label for="launchMode">Robloxの開き方</label>
+<select id="launchMode">
+<option value="direct">アプリで直接開く（標準）</option>
+<option value="start">アプリで開く（別のリンク形式）</option>
+<option value="web">Roblox公式サイト経由で開く</option>
+</select>
+<p>選んだ方法は次の参加から使います。公式サイト経由ではブラウザに移る場合があります。</p>
+<a id="retryLast" hidden rel="noreferrer"></a>
+</details>
 <section class="controls" aria-label="検索条件">
 <div id="filters" role="tablist" aria-label="部屋の人数"></div>
 <div class="toggles">

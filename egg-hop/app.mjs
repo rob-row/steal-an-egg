@@ -43,12 +43,47 @@ if(!demo)window.addEventListener('storage',e=>{
   if(e.key===ENTRY&&e.newValue){restore();render()}
 });
 function remember(r,t){
+  if(android){lastChoice=r;updateRetry()}
   log=[{id:r.id,n:r.playing,at:t,afk:null},...log].slice(0,500);
   save();
 }
+const android=!personal&&!demo&&/Android/i.test(navigator.userAgent);
+const modeKey='egg-hop-android-mode-v1';
+const mode=$('launchMode');
+let lastChoice=null;
+const roomLink=(r,t)=>joinLink(r,t,navigator,android?mode.value:'direct');
+function updateRetry(){
+  if(!android)return;
+  const link=$('retryLast');
+  const r=lastChoice&&data.rows.find(x=>x.id===lastChoice.id);
+  const url=r&&roomLink(r,now());
+  link.hidden=!url;
+  if(!url){link.removeAttribute('href');return}
+  link.href=url;
+  link.textContent='直前の部屋（'+r.id.slice(0,8)+'）で再試行';
+}
+if(android){
+  $('androidHelp').hidden=false;
+  try{
+    const saved=localStorage.getItem(modeKey);
+    if(['direct','start','web'].includes(saved))mode.value=saved;
+  }catch{}
+  mode.onchange=()=>{
+    try{localStorage.setItem(modeKey,mode.value)}catch{}
+    render();
+  };
+  $('retryLast').onclick=e=>{
+    const href=e.currentTarget.href;
+    updateRetry();
+    if(e.currentTarget.hidden||href!==e.currentTarget.href){
+      e.preventDefault();notice('この部屋の候補が古くなりました。別の部屋を選んでください。');
+    }
+  };
+}
 function launchRoom(r,t){
   const anchor=document.createElement('a');
-  anchor.href=joinLink(r,t);
+  anchor.href=roomLink(r,t);
+  anchor.rel='noreferrer';
   anchor.click();
 }
 const quickMessage=$('quickHint').textContent;
@@ -72,7 +107,7 @@ $('quickJoin').onclick=()=>{
   notice('選択した部屋　'+(demo?'D'+String(r.pos).padStart(3,'0'):r.id.slice(0,8)));
 };
 function card(r,i){
-  const link=joinLink(r,now()),seen=log.some(x=>x.id===r.id);
+  const link=roomLink(r,now()),seen=log.some(x=>x.id===r.id);
   const id=demo?'D'+String(r.pos).padStart(3,'0'):r.id.slice(0,8);
   const num=String((page-1)*PAGE+i+1).padStart(2,'0');
   const copy=demo?'<span class="copy">'+id+'</span>':'<button class="copy" data-copy="'+r.id+'" aria-label="部屋 '+num+' のIDをコピー"><span>'+id+'</span>'+icon('copy')+'</button>';
@@ -93,6 +128,7 @@ function status(){
     nextRead?'再確認まで '+Math.max(wait,seconds)+' 秒':wait?'更新まで '+wait+' 秒':'';
 }
 function render(){
+  updateRetry();
   const t=now();
   updateQuick(t);
   const excluded=new Set(hide?log.map(r=>r.id):[]);
@@ -211,7 +247,7 @@ $('reload').onclick=()=>{tries=0;load()};
 $('hide').onchange=()=>{hide=$('hide').checked;page=1;save();render()};
 $('logs').onclick=()=>{stats();$('historyBox').showModal()};
 $('close').onclick=()=>$('historyBox').close();
-$('clear').onclick=()=>{if(confirm('この端末の参加履歴と放置の記録を削除しますか？')){log=[];save();stats();render()}};
+$('clear').onclick=()=>{if(confirm('この端末の参加履歴と放置の記録を削除しますか？')){log=[];lastChoice=null;save();stats();render()}};
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button,a');
@@ -230,7 +266,10 @@ document.addEventListener('click',async e=>{
   }
   if(d.index!==undefined){
     const r=log[Number(d.index)];
-    if(d.result==='2')log.splice(Number(d.index),1);
+    if(d.result==='2'){
+      if(lastChoice?.id===r?.id)lastChoice=null;
+      log.splice(Number(d.index),1);
+    }
     else r.afk=r.afk===(d.result==='0')?null:d.result==='0';
     save();stats();render();return;
   }
