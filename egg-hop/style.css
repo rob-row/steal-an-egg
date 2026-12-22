@@ -45,7 +45,7 @@ main:before{
 .hop-tools,.line,.controls,.summary,.record{justify-content:space-between}
 .hop-tools{height:69px}
 .brand{font:italic 900 29px/1 "Segoe UI","Arial",sans-serif;letter-spacing:-1.25px;gap:10px}
-.brand img{width:46px;height:46px;filter:drop-shadow(0 0 10px #685bff55)}
+.brand img{width:58px;height:46px;filter:drop-shadow(0 0 7px #8066ffac)}
 .actions{gap:12px}
 .actions button{height:42px;border-radius:13px;font-size:13px}
 #logs{background:#131526c9;color:#eeeefa}
@@ -233,7 +233,7 @@ dialog p{line-height:1.75;margin:10px 0 17px}
   :root{--edge:16px}
   .hop-tools{height:62px}
   .brand{font-size:23px;gap:6px}
-  .brand img{width:38px;height:38px}
+  .brand img{width:46px;height:38px}
   .actions{gap:8px}
   .actions button{min-height:37px;height:37px;font-size:12px;padding:5px 11px;gap:6px;border-radius:11px}
   #reload{min-width:78px}

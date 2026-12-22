@@ -222,3 +222,33 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   .tiktok-promo .update-description { font-size: .91rem; }
   .tiktok-promo .update-description span { display: inline; white-space: normal; }
 }
+
+/* Egg Hop — keep the orbit clear of the copy and the action. */
+.hop-promo {
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 16vw, 12.75rem) auto;
+  column-gap: clamp(.75rem, 1.5vw, 1.35rem);
+  background: radial-gradient(ellipse 24% 150% at 70% 72%, #5535b16b, transparent),
+              linear-gradient(110deg, #222039, #111c37 60%, #182946);
+}
+.hop-promo::before { content: none; }
+.hop-promo .hop-jewel {
+  width: 100%; height: auto; margin-block: -1.25rem; align-self: center;
+  filter: drop-shadow(0 0 8px #8874ffaa) drop-shadow(0 0 22px #5666ff80);
+}
+.hop-promo h3, .hop-promo .update-description { text-wrap: balance; }
+.hop-promo h3 span { display: inline-block; }
+@media(max-width: 62rem) {
+  .hop-promo { grid-template-columns: minmax(0, 1fr) 24%; }
+  .hop-promo .hop-jewel { grid-area: 1 / 2 / 3; margin: 0; }
+  .hop-promo .update-action { justify-self: start; }
+}
+@media(max-width: 38rem) {
+  .hop-promo { grid-template-columns: minmax(0, 1fr) min(30%, 9rem); gap: .55rem .5rem; }
+  .hop-promo .update-summary { display: contents; }
+  .hop-promo .hop-jewel { grid-area: 1 / 2 / 3; }
+  .hop-promo h3 { line-height: 1.18; font-size: clamp(1.13rem, 5.2vw, 1.65rem); }
+  .hop-promo h3 span { display: block; }
+  .hop-promo h3 .hop-divider { display: none; }
+  .hop-promo .update-description, .hop-promo .update-action { grid-column: 1 / -1; }
+  .hop-promo .update-action { width: 100%; margin-top: .25rem; }
+}
