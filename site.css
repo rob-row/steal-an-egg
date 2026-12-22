@@ -252,3 +252,29 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   .hop-promo .update-description, .hop-promo .update-action { grid-column: 1 / -1; }
   .hop-promo .update-action { width: 100%; margin-top: .25rem; }
 }
+
+/* Index only. The fixed grid stays sharp while its lighting moves. */
+.hub { isolation: isolate; }
+.hub-waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background: radial-gradient(ellipse at 90% 40%, #4b51b9, transparent 52%),
+              radial-gradient(ellipse at 15% 75%, #6635aa, #0b1023 64%);
+}
+.hub-waves canvas { position: absolute; inset: 0 auto auto 0; display: block; image-rendering: pixelated; }
+.hub-waves::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --gaps: #070b18eb 0 .65px, transparent 1px 3px, #070b18eb 3.35px 4px;
+  background: linear-gradient(90deg, var(--gaps)) 0 0 / 4px 4px,
+              linear-gradient(0deg, var(--gaps)) 0 0 / 4px 4px,
+              linear-gradient(90deg, #080e1a20, #080e1a72 35% 65%, #080e1a20);
+}
+.hub .section-heading, .hub #recent-updates-heading { text-shadow: 0 1px 4px #040718, 0 0 12px #040718; }
+.hub .automation-section { background: linear-gradient(145deg, #10192eda, #0a101eea 64%); }
+@media print { .hub-waves { display: none; } }
