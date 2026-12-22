@@ -1,4 +1,4 @@
-import {choose,joinLink,fresh,matches,PAGE,MAX_AGE,validId,filters,soloPool,pickSolo} from './rules.mjs';
+import {choose,isMobile,joinLink,fresh,matches,PAGE,MAX_AGE,validId,filters,soloPool,pickSolo} from './rules.mjs?v=mobile2';
 import {personal,query,waitFor} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const demo=new URLSearchParams(location.search).has('demo');
@@ -43,17 +43,17 @@ if(!demo)window.addEventListener('storage',e=>{
   if(e.key===ENTRY&&e.newValue){restore();render()}
 });
 function remember(r,t){
-  if(android){lastChoice=r;updateRetry()}
+  if(mobile){lastChoice=r;updateRetry()}
   log=[{id:r.id,n:r.playing,at:t,afk:null},...log].slice(0,500);
   save();
 }
-const android=!personal&&!demo&&/Android/i.test(navigator.userAgent);
-const modeKey='egg-hop-android-mode-v1';
+const mobile=!personal&&!demo&&isMobile();
+const modeKey='egg-hop-mobile-mode-v2';
 const mode=$('launchMode');
 let lastChoice=null;
-const roomLink=(r,t)=>joinLink(r,t,navigator,android?mode.value:'direct');
+const roomLink=(r,t)=>joinLink(r,t,navigator,mobile?mode.value:'start');
 function updateRetry(){
-  if(!android)return;
+  if(!mobile)return;
   const link=$('retryLast');
   const r=lastChoice&&data.rows.find(x=>x.id===lastChoice.id);
   const url=r&&roomLink(r,now());
@@ -62,7 +62,7 @@ function updateRetry(){
   link.href=url;
   link.textContent='直前の部屋（'+r.id.slice(0,8)+'）で再試行';
 }
-if(android){
+if(mobile){
   $('androidHelp').hidden=false;
   try{
     const saved=localStorage.getItem(modeKey);
@@ -76,13 +76,23 @@ if(android){
     const href=e.currentTarget.href;
     updateRetry();
     if(e.currentTarget.hidden||href!==e.currentTarget.href){
-      e.preventDefault();notice('この部屋の候補が古くなりました。別の部屋を選んでください。');
+      e.preventDefault();notice('この部屋の候補が古くなりました。別の部屋を選んでください。');return;
     }
+    openOnMobile(href,e);
   };
 }
+// Hand off once, synchronously within the user's tap. Keep normal links on desktop.
+function openOnMobile(url,event){
+  if(!mobile||mode.value==='web')return false;
+  event?.preventDefault();
+  window.location.href=url;
+  return true;
+}
 function launchRoom(r,t){
+  const url=roomLink(r,t);
+  if(!url||openOnMobile(url))return;
   const anchor=document.createElement('a');
-  anchor.href=roomLink(r,t);
+  anchor.href=url;
   anchor.rel='noreferrer';
   anchor.click();
 }
@@ -255,8 +265,11 @@ document.addEventListener('click',async e=>{
   const d=b.dataset;
   if(d.join){
     const r=data.rows.find(x=>x.id===d.join);
-    if(!r||demo||!fresh(r,now())){e.preventDefault();render();notice('候補の有効期限が過ぎました');return}
-    remember(r,now());updateQuick(now());
+    const t=now(),url=r&&!demo&&roomLink(r,t);
+    if(!url){e.preventDefault();render();notice('候補の有効期限が過ぎました');return}
+    remember(r,t);
+    openOnMobile(url,e);
+    updateQuick(t);
     setTimeout(()=>{render();notice('履歴に追加しました')},120);return;
   }
   if(d.copy){

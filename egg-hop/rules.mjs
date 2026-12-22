@@ -28,14 +28,17 @@ export function pickSolo(rooms,history,now,random=Math.random){
   const pool=soloPool(rooms,history,now);
   return pool.length?pool[Math.floor(random()*pool.length)]:null;
 }
-export function joinLink(r,now,device=globalThis.navigator,route='direct'){
-  if(!fresh(r,now))return null;
+export function isMobile(device=globalThis.navigator){
   const ua=device?.userAgent||'';
-  const mobile=/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&device.maxTouchPoints>1);
-  const android=/Android/i.test(ua);
-  let prefix=mobile?'roblox://placeId=':'roblox://experiences/start?placeId=';
-  if(android&&route==='start')prefix='roblox://experiences/start?placeId=';
-  if(android&&route==='web')prefix='https://www.roblox.com/games/start?placeId=';
+  return /Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&device.maxTouchPoints>1);
+}
+export function joinLink(r,now,device=globalThis.navigator,route='start'){
+  if(!fresh(r,now))return null;
+  let prefix='roblox://experiences/start?placeId=';
+  if(isMobile(device)){
+    if(route==='direct')prefix='roblox://placeId=';
+    if(route==='web')prefix='https://www.roblox.com/games/start?placeId=';
+  }
   return prefix+PLACE+'&gameInstanceId='+r.id;
 }
 // Different browsers should not all send the first visitor to the same room.
