@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="./egg-header.css?v=tt-1216">
   <script src="./egg-header.js" defer></script>
   <script type="module" src="./hub-waves.js"></script>
+  <link rel="stylesheet" href="./egg-hop/christmas.css?v=look2">
+  <script type="module" src="./egg-hop/christmas.mjs?v=look2"></script>
 </head>
 <body class="hub">
   <div class="hub-waves" aria-hidden="true"><canvas width="1" height="1"></canvas></div>
@@ -74,15 +76,27 @@
 
     <section class="recent-updates wrap" aria-labelledby="recent-updates-heading">
       <h2 id="recent-updates-heading">最近の更新</h2>
+      <article id="hop-gift" class="update-banner hop-promo eve-card" aria-labelledby="egg-hop-heading">
+        <div class="update-summary">
+          <p class="update-meta"><span lang="en">COMING SOON</span><time datetime="2026-12-24T20:00:00+09:00">12月24日（木）20:00 解禁</time></p>
+          <h3 id="egg-hop-heading">Egg Hop</h3>
+          <p class="eve-present"><span>ロブ老からの</span><wbr>クリスマスプレゼント</p>
+          <p class="update-description">『卵を盗む』の1人部屋にワンタップで参加！</p>
+        </div>
+        <img class="hop-jewel" src="./egg-hop/christmas-tree.webp" width="1254" height="1254" alt="">
+        <a class="button primary update-action" href="./egg-hop/">完成画面を見る <span aria-hidden="true">›</span></a>
+      </article>
+      <template id="hop-open">
       <article class="update-banner hop-promo" aria-labelledby="egg-hop-heading">
         <div class="update-summary">
-          <p class="update-meta"><span>新ツール</span><time datetime="2026-12-23">12月23日公開</time></p>
+          <p class="update-meta"><span>新ツール</span><time datetime="2026-12-24">12月24日公開</time></p>
           <h3 id="egg-hop-heading">Egg Hop<span class="hop-divider">｜</span><span>少人数サーバー探し</span></h3>
           <p class="update-description">1人部屋にランダム参加。もう一度押すと、履歴にない別の部屋を選べます。<span>2人部屋も一覧から探せます。</span></p>
         </div>
         <img class="hop-jewel" src="./egg-hop/egg.svg?v=jewel1" width="320" height="226" alt="">
         <a class="button primary update-action" href="./egg-hop/">Egg Hopで部屋を探す <span aria-hidden="true">›</span></a>
       </article>
+      </template>
       <article class="update-banner tiktok-promo" aria-labelledby="tiktok-update-heading">
         <div class="update-summary">
           <p class="update-meta"><span>お知らせ</span><time datetime="2026-12-16">12月16日更新</time></p>

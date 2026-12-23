@@ -277,3 +277,5 @@ export function initSpace(){
   return paintRooms;
 }
 
+
+export function paintPreview(){gem(document.querySelector("#jewel"));paintRooms()}
