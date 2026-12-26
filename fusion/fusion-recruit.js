@@ -143,14 +143,16 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     both.hidden = !recipe.eachNeedsBoth;
     roleOptions.replaceChildren();
     if (recipe.eachNeedsBoth) return;
-    for (const [index, [, , name]] of recipe.materials.entries()) {
+    for (const [index, [, english, name]] of recipe.materials.entries()) {
       const radio = element("input", "");
       radio.type = "radio";
       radio.name = "material";
       radio.value = String(index);
       radio.checked = index === 0;
       const label = element("label", "fusion-recruit-role");
-      label.append(radio, element("span", "", name));
+      const names = element("span", "", name);
+      if (recipe.bilingual) names.append(element("small", "fusion-en", english));
+      label.append(radio, names);
       roleOptions.append(label);
     }
   }
@@ -233,6 +235,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     document.getElementById("fusion-recruit-title").replaceChildren(
       recipe.jp, element("span", "fusion-recruit-title-verb", "の儀式を募集")
     );
+    if (recipe.bilingual) document.getElementById("fusion-recruit-title").append(element("small", "fusion-en", recipe.en));
     dialog.showModal();
     dialog.scrollTop = 0;
     onVisibilityChange();

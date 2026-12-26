@@ -170,7 +170,7 @@
     write(ctx, "融合後", 147.5, 286.5, { maxWidth: 106, size: 24, fill: accent, align: "center", weight: 800 });
   }
 
-  function material(ctx, x, index, portrait, name, accent) {
+  function material(ctx, x, index, portrait, name, accent, english) {
     const y = 607;
     const boxWidth = 464;
     panel(ctx, x, y, boxWidth, 253, 23, "#101e32", tint(accent, .41));
@@ -178,12 +178,14 @@
     panel(ctx, x, y, boxWidth, 253, 23);
     ctx.clip();
     shine(ctx, x + boxWidth / 2, y + 94, 198, accent, .19);
-    rule(ctx, x + 18, y + 197, x + boxWidth - 18, y + 197, tint(accent, .22));
-    drawPortrait(ctx, portrait, x + boxWidth / 2, y + 102, 275, 168);
+    const separator = y + (english ? 180 : 197);
+    rule(ctx, x + 18, separator, x + boxWidth - 18, separator, tint(accent, .22));
+    drawPortrait(ctx, portrait, x + boxWidth / 2, y + (english ? 93 : 102), 275, english ? 150 : 168);
     ctx.restore();
 
     write(ctx, "素材 " + index, x + 20, y + 28, { maxWidth: 102, size: 22, fill: accent });
-    write(ctx, name, x + boxWidth / 2, y + 225,
+    if (english) write(ctx, english, x + boxWidth / 2, y + 234, { maxWidth: boxWidth - 44, size: 22, align: "center", fill: muted });
+    write(ctx, name, x + boxWidth / 2, y + (english ? 203 : 225),
       { maxWidth: boxWidth - 44, size: 33, minSize: 23, align: "center", weight: 800 });
   }
 
@@ -296,8 +298,8 @@
     ctx.translate(0, bannerOffset);
     header(ctx, recipe, accent);
     result(ctx, portraits[0], accent);
-    material(ctx, 64, ownIndex + 1, portraits[ownIndex + 1], materials[ownIndex] || "素材 1", aqua);
-    material(ctx, 552, partnerIndex + 1, portraits[partnerIndex + 1], materials[partnerIndex] || "素材 2", partnerAccent);
+    material(ctx, 64, ownIndex + 1, portraits[ownIndex + 1], materials[ownIndex] || "素材 1", aqua, recipe.bilingual && recipe.materials[ownIndex][1]);
+    material(ctx, 552, partnerIndex + 1, portraits[partnerIndex + 1], materials[partnerIndex] || "素材 2", partnerAccent, recipe.bilingual && recipe.materials[partnerIndex][1]);
     role(ctx, 64, "募集主が出す素材", data.own, aqua);
     role(ctx, 552, "相手にお願い", data.partner, partnerAccent, "出せる人を募集");
     meeting(ctx, data, accent);

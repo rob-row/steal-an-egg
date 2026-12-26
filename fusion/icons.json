@@ -268,5 +268,89 @@
     "source": "eggPing",
     "url": "https://eggping.com/pets/king-prismtusk",
     "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "general-yeti": {
+    "path": "./assets/general-yeti/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      63,
+      57,
+      457,
+      467
+    ],
+    "kind": "再生成アイコン"
+  },
+  "mobius": {
+    "path": "./assets/mobius/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      20,
+      100,
+      476,
+      431
+    ],
+    "kind": "再生成アイコン"
+  },
+  "frosthorn-beast": {
+    "path": "./assets/frosthorn-beast/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      49,
+      46,
+      466,
+      458
+    ],
+    "kind": "再生成アイコン"
+  },
+  "general-nutcracker": {
+    "path": "./assets/general-nutcracker/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      72,
+      30,
+      440,
+      452
+    ],
+    "kind": "再生成アイコン"
+  },
+  "fractal-frost": {
+    "path": "./assets/fractal-frost/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      42,
+      45,
+      469,
+      451
+    ],
+    "kind": "再生成アイコン"
+  },
+  "krampus-skywhale": {
+    "path": "./assets/krampus-skywhale/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      30,
+      67,
+      476,
+      421
+    ],
+    "kind": "再生成アイコン"
   }
 }

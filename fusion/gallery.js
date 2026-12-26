@@ -10,7 +10,11 @@ const recipes = [
   { id: "xenorath", en: "Xenorath", jp: "ゼノラス", place: "エイリアン惑星", accent: "#c3adff",
     materials: [["obsidian-rex", "Obsidian Rex", "オブシディアン・レックス"], ["nebuloth-kraken", "Nebuloth Kraken", "ネビュロス・クラーケン"]] },
   { id: "prismatic-behemoth", en: "Prismatic Behemoth", jp: "プリズマティック・ベヒーモス", place: "ツンドラ", accent: "#83e5ff",
-    materials: [["the-abominable", "The Abominable", "アボミナブル"], ["king-prismtusk", "King Prismtusk", "キング・プリズムタスク"]] }
+    materials: [["the-abominable", "The Abominable", "アボミナブル"], ["king-prismtusk", "King Prismtusk", "キング・プリズムタスク"]] },
+  { id: "general-yeti", en: "General Yeti", jp: "イエティ将軍", place: "くるみ割り王国", accent: "#ffd071", bilingual: true,
+    materials: [["frosthorn-beast", "Frosthorn Beast", "フロストホーンビースト"], ["general-nutcracker", "General Nutcracker", "くるみ割り将軍"]] },
+  { id: "mobius", en: "Mobius", jp: "メビウス", place: "クランパス城", accent: "#74edff", bilingual: true,
+    materials: [["fractal-frost", "Fractal Frost", "フラクタルフロスト"], ["krampus-skywhale", "Krampus Skywhale", "クランパス・スカイホエール"]] }
 ];
 
 function element(tag, className, content) {

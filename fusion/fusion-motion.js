@@ -2,6 +2,8 @@
 
 // Each stream takes its strongest color from a feature of the original sprite.
 const fusionColors = {
+  "fractal-frost": "#6adfff", "krampus-skywhale": "#ff4967",
+  "frosthorn-beast": "#9eaaff", "general-nutcracker": "#ffbf3d",
   pegasus: "#ffd75a",
   "skeleton-horse": "#ff7426",
   archangel: "#ffdf66",
@@ -26,6 +28,7 @@ function fusionRecipeCard(recipe, icons, openRecruitDialog) {
   card.id = recipe.id;
   card.style.setProperty("--trial", recipe.accent);
   const title = element("h2", "fusion-trial-title", recipe.jp);
+  if (recipe.bilingual) title.append(element("small", "fusion-en", recipe.en));
   title.id = recipe.id + "-title";
   card.setAttribute("aria-labelledby", title.id);
   const heading = element("header", "fusion-trial-heading");
@@ -46,12 +49,18 @@ function fusionRecipeCard(recipe, icons, openRecruitDialog) {
 
   const legend = element("ul", "fusion-ingredients");
   legend.setAttribute("aria-label", "融合素材と粒子の色");
-  for (const [id, , name] of recipe.materials) {
+  for (const [id, english, name] of recipe.materials) {
     const entry = element("li", "fusion-ingredient");
     const dot = element("span", "fusion-color");
     dot.style.setProperty("--particle-color", fusionColors[id]);
     dot.setAttribute("aria-hidden", "true");
-    entry.append(dot, element("span", "", name));
+    const names = element("span", "", name);
+    if (recipe.bilingual && name.includes("・")) {
+      const [first, second] = name.split("・");
+      names.replaceChildren(first + "・", document.createElement("wbr"), second);
+    }
+    if (recipe.bilingual) names.append(element("small", "fusion-en", english));
+    entry.append(dot, names);
     legend.append(entry);
   }
   const recruit = element("button", "control fusion-recruit", recipe.jp + "の儀式を募集");
@@ -70,7 +79,7 @@ async function renderFusionRecipes(recipes) {
   let icons;
   let samples;
   try {
-    icons = await readData("icons.json");
+    icons = await readData("icons.json?v=winter26");
     const ids = Object.keys(fusionColors);
     samples = new Map(await Promise.all(ids.map(async (id) => [id, await samplePortrait(icons[id])])));
   } catch {
